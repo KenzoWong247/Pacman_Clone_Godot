@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmam5wb740laa"]
+
+[ext_resource type="Script" uid="uid://mbo5w82ro1tm" path="res://Scripts/utilities.gd" id="1_y170y"]
+
+[node name="Utilities" type="Node"]
+script = ExtResource("1_y170y")

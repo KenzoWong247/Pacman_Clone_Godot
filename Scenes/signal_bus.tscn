@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbq43mt7y3bdy"]
+
+[ext_resource type="Script" uid="uid://l7pc8ibqfmu3" path="res://Scripts/signal_bus.gd" id="1_txyry"]
+
+[node name="SignalBus" type="Node"]
+script = ExtResource("1_txyry")

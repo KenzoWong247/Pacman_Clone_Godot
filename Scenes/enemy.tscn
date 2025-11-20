@@ -1,0 +1,186 @@
+[gd_scene load_steps=25 format=3 uid="uid://ca142yye8mby7"]
+
+[ext_resource type="PackedScene" uid="uid://b17vhk03qsgb6" path="res://Scenes/character.tscn" id="1_7t27w"]
+[ext_resource type="Script" uid="uid://b45lmmbd028ak" path="res://Scripts/enemy.gd" id="2_50uuu"]
+[ext_resource type="Texture2D" uid="uid://dliqxtdfem516" path="res://Assets/Spritesheet_Enemy_Slime01a.png" id="3_640p5"]
+[ext_resource type="PackedScene" uid="uid://4e8sr5p2m005" path="res://Scenes/state_machine.tscn" id="4_tmmkj"]
+[ext_resource type="Script" uid="uid://ci5arii2lt70h" path="res://Scripts/States/default_state.gd" id="5_ky6sc"]
+[ext_resource type="Script" uid="uid://dg77r4y1m1msx" path="res://Scripts/States/idle_state.gd" id="5_pok4y"]
+[ext_resource type="Script" uid="uid://d4nlx1tkend5a" path="res://Scripts/States/chase_state.gd" id="6_pdytl"]
+[ext_resource type="Script" uid="uid://ccgxk41mki356" path="res://Scripts/States/flee_state.gd" id="7_0xtfe"]
+[ext_resource type="Script" uid="uid://bgslft1r8rv43" path="res://Scripts/States/wander_state.gd" id="8_jynah"]
+[ext_resource type="Script" uid="uid://dpt7altjpf77o" path="res://Scripts/States/respawn_state.gd" id="9_1hxmt"]
+[ext_resource type="Script" uid="uid://d0kgmb1hacah" path="res://Scripts/States/attack.gd" id="11_6tfuw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjfkp"]
+atlas = ExtResource("3_640p5")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwa8o"]
+atlas = ExtResource("3_640p5")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poqkv"]
+atlas = ExtResource("3_640p5")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7sq2"]
+atlas = ExtResource("3_640p5")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ubbp"]
+atlas = ExtResource("3_640p5")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qrk8"]
+atlas = ExtResource("3_640p5")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joni1"]
+atlas = ExtResource("3_640p5")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fglss"]
+atlas = ExtResource("3_640p5")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v2b6"]
+atlas = ExtResource("3_640p5")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nai1"]
+atlas = ExtResource("3_640p5")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hdcdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjfkp")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwa8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poqkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7sq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ubbp")
+}],
+"loop": true,
+"name": &"flee",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_8qrk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poqkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7sq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ubbp")
+}],
+"loop": true,
+"name": &"flee_warning",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_joni1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fglss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v2b6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nai1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eyhl5"]
+size = Vector2(15, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l4m4v"]
+radius = 8.5
+
+[node name="Enemy" groups=["enemy"] instance=ExtResource("1_7t27w")]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("2_50uuu")
+enemy_type = 3
+aggro_dist = 3
+start_delay = 10
+attack_range = 3
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hdcdx")
+autoplay = "walk"
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_eyhl5")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="2"]
+path_desired_distance = 25.0
+path_postprocessing = 1
+simplify_path = true
+simplify_epsilon = 5.0
+radius = 20.0
+debug_enabled = true
+
+[node name="Area2D" type="Area2D" parent="." index="3"]
+collision_layer = 0
+collision_mask = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("CircleShape2D_l4m4v")
+
+[node name="StateMachine" parent="." index="4" node_paths=PackedStringArray("starting_state") instance=ExtResource("4_tmmkj")]
+starting_state = NodePath("Default")
+
+[node name="Idle" type="Node" parent="StateMachine" index="0"]
+script = ExtResource("5_pok4y")
+
+[node name="Default" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("5_ky6sc")
+
+[node name="Chase" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("6_pdytl")
+
+[node name="Flee" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("7_0xtfe")
+
+[node name="Wander" type="Node" parent="StateMachine" index="4"]
+script = ExtResource("8_jynah")
+
+[node name="Respawn" type="Node" parent="StateMachine" index="5"]
+script = ExtResource("9_1hxmt")
+
+[node name="Attack" type="Node" parent="StateMachine" index="6"]
+script = ExtResource("11_6tfuw")
+
+[node name="Timer" type="Timer" parent="StateMachine" index="7"]
+process_callback = 0
+
+[connection signal="navigation_finished" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_navigation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="StateMachine/Timer" to="StateMachine" method="_on_timer_timeout"]
